@@ -1,0 +1,17 @@
+[project]
+name = "eke-ocr-core"
+version = "0.1.0"
+description = "Standalone Python OCR with Markdown, JSON and pluggable providers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["eke-ocr-local>=0.1,<0.2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv.sources]
+eke-ocr-local = { path = "../EKE-Lib-local", editable = true }
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
