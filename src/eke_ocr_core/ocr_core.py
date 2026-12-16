@@ -18,11 +18,11 @@ _PLUGIN_GROUP = "eke_ocr_core.providers"
 def _tesseract(config: OCRConfig) -> OCRProvider:
     if config.device != "cpu":
         raise ValueError("Tesseract supports only the cpu device")
-    return TesseractProvider(language=config.language or "eng")
+    return TesseractProvider(language=config.language or "eng", **config.options)
 
 
 def _paddle(config: OCRConfig) -> OCRProvider:
-    return PaddleOCRProvider(language=config.language or "en", device=config.device)
+    return PaddleOCRProvider(language=config.language or "en", device=config.device, **config.options)
 
 
 _IMAGE_PROVIDERS = {"tesseract": _tesseract, "paddleocr": _paddle}
@@ -74,6 +74,13 @@ class OCRCore:
             if not isinstance(result, OCRResult):
                 raise TypeError("provider.recognize() must return OCRResult")
             return result
+
+    def close(self) -> None:
+        """Release provider resources when the provider supports cleanup."""
+        with self._lock:
+            close = getattr(self._provider, "close", None)
+            if callable(close):
+                close()
 
     async def recognize_async(self, image: str | Path) -> OCRResult:
         """Run recognition in a worker thread without blocking the event loop."""

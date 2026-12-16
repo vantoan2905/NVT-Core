@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -8,3 +9,4 @@ class OCRConfig:
     provider: str = "tesseract"
     language: str | None = None
     device: str = "cpu"
+    options: dict[str, Any] = field(default_factory=dict, kw_only=True)

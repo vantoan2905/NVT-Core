@@ -48,3 +48,11 @@ def test_configured_paddle_engine_is_reused():
 def test_tesseract_requires_cpu():
     with pytest.raises(ValueError, match="cpu"):
         OCRCore(OCRConfig(device="gpu:0"))
+
+
+def test_manager_options_reach_image_providers():
+    config = OCRConfig(provider="paddleocr", options={"enable_mkldnn": False})
+    with patch("eke_ocr_core.ocr_core.PaddleOCRProvider") as paddle:
+        paddle.return_value = Mock(recognize=Mock(return_value=OCRResult("paddleocr")))
+        OCRCore(config)
+    paddle.assert_called_once_with(language="en", device="cpu", enable_mkldnn=False)

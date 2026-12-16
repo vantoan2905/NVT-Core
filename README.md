@@ -49,7 +49,7 @@ outside the JSON payload.
 ```python
 from eke_ocr_core import OCRConfig, OCRCore
 
-core = OCRCore(OCRConfig(provider="paddleocr", language="en", device="cpu"))
+core = OCRCore(OCRConfig(provider="paddleocr", language="en", device="cpu", options={"enable_mkldnn": False}))
 result = core.recognize("page.png")
 
 async def read_document(path):
