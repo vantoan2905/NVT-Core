@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Lock
 
 from eke_ocr_local import OCRProvider, OCRResult, ProviderUnavailableError
+from eke_ocr_local.marker import MarkerPDFProvider
 from eke_ocr_local.paddle import PaddleOCRProvider
 from eke_ocr_local.pdf_passer import PDFPasser
 from eke_ocr_local.tesseract import TesseractProvider
@@ -28,10 +29,17 @@ def _paddle(config: OCRConfig) -> OCRProvider:
 _IMAGE_PROVIDERS = {"tesseract": _tesseract, "paddleocr": _paddle}
 
 
+def _marker(_config: OCRConfig) -> OCRProvider:
+    return MarkerPDFProvider()
+
+
+_BUILTIN_PROVIDERS = {**_IMAGE_PROVIDERS, "marker": _marker}
+
+
 def available_providers() -> tuple[str, ...]:
     """List selectable names without importing plugins or loading OCR models."""
     names = {entry.name for entry in entry_points(group=_PLUGIN_GROUP)}
-    return tuple(sorted(names.union(_IMAGE_PROVIDERS)))
+    return tuple(sorted(names.union(_BUILTIN_PROVIDERS)))
 
 
 def _load_plugin(config: OCRConfig) -> OCRProvider:
@@ -57,8 +65,8 @@ class OCRCore:
         self._route_pdfs = False
         if provider is None:
             config = config or OCRConfig()
-            factory = _IMAGE_PROVIDERS.get(config.provider)
-            self._route_pdfs = factory is not None
+            factory = _BUILTIN_PROVIDERS.get(config.provider)
+            self._route_pdfs = config.provider in _IMAGE_PROVIDERS
             provider = factory(config) if factory is not None else _load_plugin(config)
         if not isinstance(provider, OCRProvider) or not callable(provider.recognize):
             raise TypeError("provider must implement recognize(image)")

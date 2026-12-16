@@ -28,6 +28,7 @@ def test_one_shot_recognition_and_transport(tmp_path):
     tesseract.return_value.recognize.assert_called_once_with(image)
     assert actual is expected
     assert result_to_dict(actual) == actual.json
+    assert actual.json["markdown"] == "**Chào**"
     payload = result_to_dict(actual, include_markdown=True)
     assert json.loads(json.dumps(payload)) == {"md": "**Chào**", "json": actual.json}
 

@@ -114,3 +114,21 @@ uv run --project EKE-Core python -m pytest EKE-Core/tests
 uv build --wheel --out-dir EKE-Core/dist ./EKE-Lib-local
 uv build --wheel --out-dir EKE-Core/dist ./EKE-Core
 ```
+
+## OCR modes
+
+`get_ocr_modes()` reports registered Core providers without loading models.
+Use `catalog.count` for the number of modes and `catalog.modes` for their names,
+device, file types, and installation status.
+
+```python
+from eke_ocr_core import get_ocr_modes
+
+catalog = get_ocr_modes()
+print(catalog.count)
+for mode in catalog.modes:
+    print(mode.name, mode.file_types, mode.installed)
+```
+
+All recognition results have a Markdown view at `result.md` and
+`result.json["markdown"]`.
