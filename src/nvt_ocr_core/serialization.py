@@ -2,7 +2,7 @@
 import json
 from typing import Any
 
-from eke_ocr_local import OCRResult
+from nvt_ocr_local import OCRResult
 
 
 def result_to_dict(result: OCRResult, *, include_markdown: bool = False) -> dict[str, Any]:

@@ -1,22 +1,22 @@
-# EKE OCR Core
+# NVT OCR Core
 
-Use `eke_ocr_core` directly in any Python 3.12+ application. The only EKE
-dependency is `eke-ocr-local`. The SDK, HTTP server and database are optional
+Use `nvt_ocr_core` directly in any Python 3.12+ application. The only NVT
+dependency is `nvt-ocr-local`. The SDK, HTTP server and database are optional
 application components.
 
 ## Install
 
-From the EKE-Ops workspace root, install the two local packages together.
+From the NVT-Ops workspace root, install the two local packages together.
 
 ```bash
-python -m pip install ./EKE-Lib-local ./EKE-Core
+python -m pip install ./NVT-Lib-local ./NVT-Core
 ```
 
 For an application outside the workspace, copy the Core and local library
 wheels into a directory named `wheels` and install both in the same environment.
 
 ```bash
-python -m pip install ./wheels/eke_ocr_local-*.whl ./wheels/eke_ocr_core-*.whl
+python -m pip install ./wheels/nvt_ocr_local-*.whl ./wheels/nvt_ocr_core-*.whl
 ```
 
 Pip resolves the remaining dependencies from your configured package index.
@@ -27,7 +27,7 @@ PaddleOCR may download models on first use.
 ## Recognize one document
 
 ```python
-from eke_ocr_core import recognize, result_to_dict
+from nvt_ocr_core import recognize, result_to_dict
 
 result = recognize("invoice.png", language="vie+eng")
 print(result.md)
@@ -47,7 +47,7 @@ outside the JSON payload.
 ## Reuse a provider
 
 ```python
-from eke_ocr_core import OCRConfig, OCRCore
+from nvt_ocr_core import OCRConfig, OCRCore
 
 core = OCRCore(OCRConfig(provider="paddleocr", language="en", device="cpu", options={"enable_mkldnn": False}))
 result = core.recognize("page.png")
@@ -66,7 +66,7 @@ Its `recognize(path)` method must return an `OCRResult`. This example delegates
 to an existing text extractor.
 
 ```python
-from eke_ocr_core import OCRCore, OCRResult, TextRegion
+from nvt_ocr_core import OCRCore, OCRResult, TextRegion
 
 class TextAdapter:
     def __init__(self, extract):
@@ -84,14 +84,14 @@ To distribute a named provider, register a factory in the provider package's
 `pyproject.toml`. The factory receives one `OCRConfig` and returns a provider.
 
 ```toml
-[project.entry-points."eke_ocr_core.providers"]
+[project.entry-points."nvt_ocr_core.providers"]
 acme = "acme_ocr:create_provider"
 ```
 
 After installing that package alongside Core, select the provider by name.
 
 ```python
-from eke_ocr_core import available_providers, recognize
+from nvt_ocr_core import available_providers, recognize
 
 print(available_providers())
 result = recognize("invoice.pdf", provider="acme", language="vi")
@@ -109,10 +109,10 @@ including PDFs.
 From the workspace root, run the tests and build the two distributable wheels.
 
 ```bash
-uv sync --project EKE-Core --locked --python 3.12
-uv run --project EKE-Core python -m pytest EKE-Core/tests
-uv build --wheel --out-dir EKE-Core/dist ./EKE-Lib-local
-uv build --wheel --out-dir EKE-Core/dist ./EKE-Core
+uv sync --project NVT-Core --locked --python 3.12
+uv run --project NVT-Core python -m pytest NVT-Core/tests
+uv build --wheel --out-dir NVT-Core/dist ./NVT-Lib-local
+uv build --wheel --out-dir NVT-Core/dist ./NVT-Core
 ```
 
 ## OCR modes
@@ -122,7 +122,7 @@ Use `catalog.count` for the number of modes and `catalog.modes` for their names,
 device, file types, and installation status.
 
 ```python
-from eke_ocr_core import get_ocr_modes
+from nvt_ocr_core import get_ocr_modes
 
 catalog = get_ocr_modes()
 print(catalog.count)

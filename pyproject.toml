@@ -1,16 +1,16 @@
 [project]
-name = "eke-ocr-core"
+name = "nvt-ocr-core"
 version = "0.1.0"
 description = "Standalone Python OCR with Markdown, JSON and pluggable providers"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["eke-ocr-local>=0.1,<0.2"]
+dependencies = ["nvt-ocr-local>=0.1,<0.2"]
 
 [dependency-groups]
 dev = ["pytest>=8,<10"]
 
 [tool.uv.sources]
-eke-ocr-local = { path = "../EKE-Lib-local", editable = true }
+nvt-ocr-local = { path = "../NVT-Lib-local", editable = true }
 
 [build-system]
 requires = ["hatchling>=1.26"]

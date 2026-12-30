@@ -1,5 +1,5 @@
 """Public OCR routing API and the shared local result contract."""
-from eke_ocr_local import (
+from nvt_ocr_local import (
     InvalidImageError,
     OCRError,
     OCRProvider,

@@ -4,16 +4,16 @@ from importlib.metadata import entry_points
 from pathlib import Path
 from threading import Lock
 
-from eke_ocr_local import OCRProvider, OCRResult, ProviderUnavailableError
-from eke_ocr_local.marker import MarkerPDFProvider
-from eke_ocr_local.paddle import PaddleOCRProvider
-from eke_ocr_local.pdf_passer import PDFPasser
-from eke_ocr_local.tesseract import TesseractProvider
+from nvt_ocr_local import OCRProvider, OCRResult, ProviderUnavailableError
+from nvt_ocr_local.marker import MarkerPDFProvider
+from nvt_ocr_local.paddle import PaddleOCRProvider
+from nvt_ocr_local.pdf_passer import PDFPasser
+from nvt_ocr_local.tesseract import TesseractProvider
 
 from .ocr_config import OCRConfig
 from .unknown_provider_error import UnknownProviderError
 
-_PLUGIN_GROUP = "eke_ocr_core.providers"
+_PLUGIN_GROUP = "nvt_ocr_core.providers"
 
 
 def _tesseract(config: OCRConfig) -> OCRProvider:

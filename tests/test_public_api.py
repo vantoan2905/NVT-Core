@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from eke_ocr_core import (
+from nvt_ocr_core import (
     OCRConfig,
     OCRCore,
     OCRResult,
@@ -21,7 +21,7 @@ from eke_ocr_core import (
 def test_one_shot_recognition_and_transport(tmp_path):
     image = tmp_path / "sample.png"
     expected = OCRResult("tesseract", (TextRegion("Chào"),), markdown="**Chào**")
-    with patch("eke_ocr_core.ocr_core.TesseractProvider") as tesseract:
+    with patch("nvt_ocr_core.ocr_core.TesseractProvider") as tesseract:
         tesseract.return_value = Mock(recognize=Mock(return_value=expected))
         actual = recognize(image, language="vie")
     tesseract.assert_called_once_with(language="vie")
@@ -37,10 +37,10 @@ def test_installed_plugin_is_loaded_only_when_selected(tmp_path, monkeypatch):
     info = tmp_path / "fixture_ocr-1.0.dist-info"
     info.mkdir()
     (info / "entry_points.txt").write_text(
-        "[eke_ocr_core.providers]\nfixture-docs = fixture_ocr:Provider\n", encoding="utf-8"
+        "[nvt_ocr_core.providers]\nfixture-docs = fixture_ocr:Provider\n", encoding="utf-8"
     )
     (tmp_path / "fixture_ocr.py").write_text(
-        """from eke_ocr_core import OCRResult, TextRegion
+        """from nvt_ocr_core import OCRResult, TextRegion
 
 class Provider:
     def __init__(self, config):
@@ -64,8 +64,8 @@ class Provider:
 
 
 def test_unknown_duplicate_and_missing_plugins():
-    entry = EntryPoint("custom", "missing_ocr_fixture:factory", "eke_ocr_core.providers")
-    with patch("eke_ocr_core.ocr_core.entry_points") as discover:
+    entry = EntryPoint("custom", "missing_ocr_fixture:factory", "nvt_ocr_core.providers")
+    with patch("nvt_ocr_core.ocr_core.entry_points") as discover:
         discover.return_value = EntryPoints([])
         with pytest.raises(UnknownProviderError):
             OCRCore(OCRConfig(provider="custom"))
